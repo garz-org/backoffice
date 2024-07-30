@@ -10,7 +10,7 @@ class PostController extends Controller
     public function listar()
     {
         $posts = Post::all();
-        return view("Listar",[ "posts" => $posts ]);
+        return view("listar",[ "posts" => $posts ]);
     }
 
     public function insertar(Request $request){

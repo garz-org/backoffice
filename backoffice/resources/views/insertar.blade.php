@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Insertar vapos</h1>
+    <h1>Insertar Post</h1>
 
     <form action="/insertar" method="post">
         @csrf

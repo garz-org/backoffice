@@ -1,8 +1,13 @@
+@extends('menu')
+
+@section('content')
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" type="text/css" href=""{{ asset('css/style.css')}}>
     <title>Document</title>
 </head>
 <body>
@@ -14,11 +19,36 @@
 
     <a href="/insertar">Agregar</a><br><br>
 
-    <b>ID - Contenido - Publico - Usuario_ID</b><br>
+    <table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Contenido</th>
+            <th>Publico</th>
+            <th>ID de Usuario</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
     @foreach($posts as $p)
-        {{ $p -> id }} - {{ $p -> contenido }} - {{ $p -> publico }} - {{ $p -> usuario_id }} <a href="/eliminar/{{ $p -> id}}">Eliminar</a> <a href="/modificar/{{ $p -> id}}">Modificar</a><br>
+        <tr>
+            <td>{{ $p -> id }}</td>
+            <td>{{ $p -> contenido }}</td>
+            <td>{{ $p -> publico }}</td>
+            <td>{{ $p -> usuario_id }}</td>
+            <td>
+                <a href="/modificar/{{ $p -> id}}">⚙️</a> <a href="/eliminar/{{ $p -> id}}">🗑️</a><br>
+            </td>
+        </tr>
     @endforeach
+    </tbody>
+</table>
+
+
+   
 
    
 </body>
 </html>
+
+@endsection
