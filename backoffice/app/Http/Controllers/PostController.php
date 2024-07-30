@@ -7,79 +7,40 @@ use Illuminate\Http\Request;
 
 class PostController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
+    public function listar()
     {
-        //
+        $posts = Post::all();
+        return view("Listar",[ "posts" => $posts ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
+    public function insertar(Request $request){
+        $post = new Post();
+        $post -> contenido = $request -> post("contenido");
+        $post -> publico = $request -> post("publico");
+        $post -> usuario_id = $request -> post("usuario_id");
+
+        $post -> save();
+        return redirect("/")->with("mensaje","Post insertado correctamente");
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
+    public function eliminar(Request $request,$id){
+        $post = Post::findOrFail($id);
+        $post -> delete();
+        return redirect("/")->with("mensaje","Post eliminado correctamente");
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Post  $post
-     * @return \Illuminate\Http\Response
-     */
-    public function show(Post $post)
-    {
-        //
+    public function mostrarFormularioDeEdicion(Request $request,$id){
+        $post = Post::findOrFail($id);
+        return view("editar",[ "post" => $post ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Post  $post
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Post $post)
-    {
-        //
-    }
+    public function modificar(Request $request){
+        $post = Post::findOrFail($request -> post("id"));
+        $post -> contenido = $request -> post("contenido");
+        $post -> publico = $request -> post("publico");
+        $post -> usuario_id = $request -> post("usuario_id");
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Post  $post
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Post $post)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Post  $post
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Post $post)
-    {
-        //
+        $post -> save();
+        return redirect("/")->with("mensaje","Post modificado correctamente"); 
     }
 }
