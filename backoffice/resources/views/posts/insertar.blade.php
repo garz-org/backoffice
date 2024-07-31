@@ -1,3 +1,7 @@
+@extends('menu')
+
+@section('content')
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +12,7 @@
 <body>
     <h1>Insertar Post</h1>
 
-    <form action="/insertar" method="post">
+    <form action="/posts/insertar" method="post">
         @csrf
         <input type="text" name="contenido" placeholder="Contenido">
         <input type="text" name="publico" placeholder="Publico">
@@ -20,3 +24,5 @@
     
 </body>
 </html>
+
+@endsection

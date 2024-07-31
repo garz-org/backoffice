@@ -17,7 +17,7 @@
         <h2 style="color: orange">{{ Session::Get('mensaje') }}</h2>
     @endif
 
-    <a href="/insertar">Agregar</a><br><br>
+    <a href="/posts/insertar">Agregar</a><br><br>
 
     <table>
     <thead>
@@ -37,7 +37,7 @@
             <td>{{ $p -> publico }}</td>
             <td>{{ $p -> usuario_id }}</td>
             <td>
-                <a href="/modificar/{{ $p -> id}}">⚙️</a> <a href="/eliminar/{{ $p -> id}}">🗑️</a><br>
+                <a href="/posts/modificar/{{ $p -> id}}">⚙️</a> <a href="/posts/eliminar/{{ $p -> id}}">🗑️</a><br>
             </td>
         </tr>
     @endforeach

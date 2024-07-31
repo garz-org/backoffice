@@ -11,10 +11,11 @@
 <body>
     <div class="main-container">
         <div class="admin-panel">
-            <h1>PinEat Admin Panel</h1>
-            <div class="menu-item"><a href="posts/listar">Posts</a></div>
-            <div class="menu-item"><a href="posts/comentarios">Comentarios</a></div>
-            <div class="menu-item"><a href="posts/upvotes">Upvotes</a></div>
+            <h1>PinEat</h1>
+            <h1>BackOffice</h1>
+            <div class="menu-item"><a href="/posts/listar">Posts</a></div>
+            <div class="menu-item"><a href="/comentarios/listar">Comentarios</a></div>
+            <div class="menu-item"><a href="/upvotes/listar">Upvotes</a></div>
         </div>
         <div class="content-container">
             @yield('content')
