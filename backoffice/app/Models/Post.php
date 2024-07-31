@@ -22,4 +22,8 @@ class Post extends Model
     public function comentarios(){
         return $this -> hasMany(Comentario::class);
     }
+
+    public function upvotes(){
+        return $this -> hasMany(Upvote::class);
+    }
 }

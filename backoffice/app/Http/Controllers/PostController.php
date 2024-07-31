@@ -27,6 +27,7 @@ class PostController extends Controller
     public function eliminar(Request $request,$id){
         $post = Post::findOrFail($id);
         $post -> comentarios() -> delete();
+        $post -> upvotes() -> delete();
         $post -> delete();
         return redirect("posts/listar")->with("mensaje","Post eliminado correctamente");
     }

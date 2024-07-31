@@ -12,12 +12,12 @@
 <body>
     <h1>Editar posts</h1>
 
-    <form action="/posts/modificar" method="post">
+    <form action="/upvotes/modificar" method="post">
         @csrf
-        <input type="hidden" name="id" value={{ $post -> id }}>
-        <input type="text" name="contenido" value={{ $post -> contenido }}>
-        <input type="text" name="publico" value={{ $post -> publico }}>
-        <input type="text" name="usuario_id" value={{ $post -> usuario_id }}>
+        <input type="hidden" name="id" value={{ $upvote -> id }}>
+        <input type="text" name="upvote" value={{ $upvote -> upvote }}>
+        <input type="text" name="post_id" value={{ $upvote -> post_id }}>
+        <input type="text" name="usuario_id" value={{ $upvote -> usuario_id }}>
         
         <input type="submit" value="Modificar">
     </form>
