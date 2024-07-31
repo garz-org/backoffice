@@ -11,33 +11,33 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Posts</h1>
+    <h1>Comentarios</h1>
 
     @if(Session::Has('mensaje'))
         <h2 style="color: orange">{{ Session::Get('mensaje') }}</h2>
     @endif
 
-    <a href="/insertar">Agregar</a><br><br>
+    <a href="/comentarios/insertar">Agregar</a><br><br>
 
     <table>
     <thead>
         <tr>
             <th>ID</th>
             <th>Contenido</th>
-            <th>Publico</th>
+            <th>ID de Post</th>
             <th>ID de Usuario</th>
             <th>Acciones</th>
         </tr>
     </thead>
     <tbody>
-    @foreach($posts as $p)
+    @foreach($comentarios as $c)
         <tr>
-            <td>{{ $p -> id }}</td>
-            <td>{{ $p -> contenido }}</td>
-            <td>{{ $p -> publico }}</td>
-            <td>{{ $p -> usuario_id }}</td>
+            <td>{{ $c -> id }}</td>
+            <td>{{ $c -> contenido }}</td>
+            <td>{{ $c -> post_id }}</td>
+            <td>{{ $c -> usuario_id }}</td>
             <td>
-                <a href="/modificar/{{ $p -> id}}">⚙️</a> <a href="/eliminar/{{ $p -> id}}">🗑️</a><br>
+                <a href="/comentarios/modificar/{{ $c -> id}}">⚙️</a> <a href="/comentarios/eliminar/{{ $c -> id}}">🗑️</a><br>
             </td>
         </tr>
     @endforeach

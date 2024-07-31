@@ -1,3 +1,7 @@
+@extends('menu')
+
+@section('content')
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -8,7 +12,7 @@
 <body>
     <h1>Editar posts</h1>
 
-    <form action="/modificar" method="post">
+    <form action="/posts/modificar" method="post">
         @csrf
         <input type="hidden" name="id" value={{ $post -> id }}>
         <input type="text" name="contenido" value={{ $post -> contenido }}>
@@ -21,3 +25,5 @@
     
 </body>
 </html>
+
+@endsection

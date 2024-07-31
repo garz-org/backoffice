@@ -10,37 +10,37 @@ class UpvoteController extends Controller
     public function listar()
     {
         $upvotes = Upvote::all();
-        return view("listar",[ "upvotes" => $upvotes ]);
+        return view("upvotes.listar",[ "upvotes" => $upvotes ]);
     }
 
     public function insertar(Request $request){
         $upvote = new Upvote();
-        $upvote -> upvote = $request -> upvote("upvote");
-        $upvote -> post_id = $request -> upvote("post_id");
-        $upvote -> usuario_id = $request -> upvote("usuario_id");
+        $upvote -> upvote = $request -> post("upvote");
+        $upvote -> post_id = $request -> post("post_id");
+        $upvote -> usuario_id = $request -> post("usuario_id");
 
         $upvote -> save();
-        return redirect("/")->with("mensaje","Upvote insertado correctamente");
+        return redirect("upvotes/listar")->with("mensaje","Upvote insertado correctamente");
     }
 
     public function eliminar(Request $request,$id){
         $upvote = Upvote::findOrFail($id);
         $upvote -> delete();
-        return redirect("/")->with("mensaje","Upvote eliminado correctamente");
+        return redirect("upvotes/listar")->with("mensaje","Upvote eliminado correctamente");
     }
 
     public function mostrarFormularioDeEdicion(Request $request,$id){
-        $upvote = Upvote::findOrFail($id);
-        return view("editar",[ "upvote" => $upvote ]);
+        $upvote = upvote::findOrFail($id);
+        return view("upvotes.editar",[ "upvote" => $upvote ]);
     }
 
     public function modificar(Request $request){
-        $upvote = Upvote::findOrFail($request -> upvote("id"));
-        $upvote -> upvote = $request -> upvote("upvote");
-        $upvote -> post_id = $request -> upvote("post_id");
-        $upvote -> usuario_id = $request -> upvote("usuario_id");
+        $upvote = Upvote::findOrFail($request -> post("id"));
+        $upvote -> upvote = $request -> post("upvote");
+        $upvote -> post_id = $request -> post("post_id");
+        $upvote -> usuario_id = $request -> post("usuario_id");
 
         $upvote -> save();
-        return redirect("/")->with("mensaje","Upvote modificado correctamente"); 
+        return redirect("upvotes/listar")->with("mensaje","Upvote modificado correctamente"); 
     }
 }

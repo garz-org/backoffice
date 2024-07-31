@@ -18,4 +18,8 @@ class Upvote extends Model
     ];
 
     public $timestamps = false;
+
+    public function post(){
+        return $this -> belongsTo(Post::class);
+    }
 }
