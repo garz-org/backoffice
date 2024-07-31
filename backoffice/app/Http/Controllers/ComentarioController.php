@@ -10,37 +10,37 @@ class ComentarioController extends Controller
     public function listar()
     {
         $comentarios = Comentario::all();
-        return view("listar",[ "comentarios" => $comentarios ]);
+        return view("comentarios.listar",[ "comentarios" => $comentarios ]);
     }
 
     public function insertar(Request $request){
         $comentario = new Comentario();
-        $comentario -> contenido = $request -> comentario("contenido");
-        $comentario -> post_id = $request -> comentario("post_id");
-        $comentario -> usuario_id = $request -> comentario("usuario_id");
+        $comentario -> contenido = $request -> post("contenido");
+        $comentario -> post_id = $request -> post("post_id");
+        $comentario -> usuario_id = $request -> post("usuario_id");
 
         $comentario -> save();
-        return redirect("/")->with("mensaje","Comentario insertado correctamente");
+        return redirect("comentarios/listar")->with("mensaje","Comentario insertado correctamente");
     }
 
     public function eliminar(Request $request,$id){
         $comentario = Comentario::findOrFail($id);
         $comentario -> delete();
-        return redirect("/")->with("mensaje","Comentario eliminado correctamente");
+        return redirect("comentarios/listar")->with("mensaje","Comentario eliminado correctamente");
     }
 
     public function mostrarFormularioDeEdicion(Request $request,$id){
         $comentario = Comentario::findOrFail($id);
-        return view("editar",[ "comentario" => $comentario ]);
+        return view("comentarios.editar",[ "comentario" => $comentario ]);
     }
 
     public function modificar(Request $request){
-        $comentario = Comentario::findOrFail($request -> comentario("id"));
-        $comentario -> contenido = $request -> comentario("contenido");
-        $comentario -> post_id = $request -> comentario("post_id");
-        $comentario -> usuario_id = $request -> comentario("usuario_id");
+        $comentario = Comentario::findOrFail($request -> post("id"));
+        $comentario -> contenido = $request -> post("contenido");
+        $comentario -> post_id = $request -> post("post_id");
+        $comentario -> usuario_id = $request -> post("usuario_id");
 
         $comentario -> save();
-        return redirect("/")->with("mensaje","Comentario modificado correctamente"); 
+        return redirect("comentarios/listar")->with("mensaje","Comentario modificado correctamente"); 
     }
 }

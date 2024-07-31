@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Http\Request;
+use app\Models\Comentario;
 
 class PostController extends Controller
 {
@@ -25,6 +26,7 @@ class PostController extends Controller
 
     public function eliminar(Request $request,$id){
         $post = Post::findOrFail($id);
+        $post -> comentarios() -> delete();
         $post -> delete();
         return redirect("posts/listar")->with("mensaje","Post eliminado correctamente");
     }
