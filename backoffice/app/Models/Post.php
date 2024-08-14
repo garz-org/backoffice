@@ -17,8 +17,6 @@ class Post extends Model
         'usuario_id'
     ];
 
-    public $timestamps = false;
-
     public function comentarios(){
         return $this -> hasMany(Comentario::class);
     }
