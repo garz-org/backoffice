@@ -17,8 +17,10 @@ class Autenticacion
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::check())
-            return redirect("/posts/listar");
-        return redirect("/login");
+        if(!Auth::check())
+            return redirect("/login");
+        
+        return $next($request);
+
     }
 }
