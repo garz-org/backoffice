@@ -7,79 +7,51 @@ use Illuminate\Http\Request;
 
 class PersonaGrupoController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
+    public function listar()
     {
-        //
+        $personaGrupos = PersonaGrupo::all();
+        return view("personaGrupos.listar",[ "personaGrupos" => $personaGrupos ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
+    public function insertar(Request $request){
+        $personaGrupo = new PersonaGrupo();
+        $personaGrupo -> persona_id = $request -> post("persona_id");
+        $personaGrupo -> grupo_id = $request -> post("grupo_id");
+        $personaGrupo -> rol_id = $request -> post("rol_id");
+
+        $personaGrupo -> save();
+        return redirect("personaGrupos/listar")->with("mensaje","PersonaGrupo insertado correctamente");
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-        //
+    public function eliminar(Request $request, $persona_id, $grupo_id) {
+        $personaGrupo = PersonaGrupo::where('persona_id', $persona_id)
+                                    ->where('grupo_id', $grupo_id)
+                                    ->firstOrFail();
+        $personaGrupo->delete();
+    
+        return redirect("personaGrupos/listar")->with("mensaje", "PersonaGrupo eliminado correctamente");
+    }
+    
+
+    public function mostrarFormularioDeEdicion(Request $request, $persona_id, $grupo_id) {
+        $personaGrupo = PersonaGrupo::where('persona_id', $persona_id)
+                                    ->where('grupo_id', $grupo_id)
+                                    ->firstOrFail();
+                                    
+        return view("personaGrupos.editar", ["personaGrupo" => $personaGrupo]);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\PersonaGrupo  $personaGrupo
-     * @return \Illuminate\Http\Response
-     */
-    public function show(PersonaGrupo $personaGrupo)
-    {
-        //
-    }
+    public function modificar(Request $request) {
+        $persona_id = $request->post('persona_id');
+        $grupo_id = $request->post('grupo_id');
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\PersonaGrupo  $personaGrupo
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(PersonaGrupo $personaGrupo)
-    {
-        //
-    }
+        $personaGrupo = PersonaGrupo::where('persona_id', $persona_id)
+                                    ->where('grupo_id', $grupo_id)
+                                    ->firstOrFail();
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\PersonaGrupo  $personaGrupo
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, PersonaGrupo $personaGrupo)
-    {
-        //
+        $personaGrupo->personaGrupo = $request->post('personaGrupo');
+        $personaGrupo->save();       
+        return redirect("personaGrupos/listar")->with("mensaje", "personaGrupo modificado correctamente");
     }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\PersonaGrupo  $personaGrupo
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(PersonaGrupo $personaGrupo)
-    {
-        //
-    }
+      
 }

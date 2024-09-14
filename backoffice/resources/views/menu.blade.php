@@ -18,6 +18,7 @@
             <a href="/upvotes/listar"><div class="menu-item">Upvotes</div></a>
             <a href="/grupos/listar"><div class="menu-item">Grupos</div></a>
             <a href="/roles/listar"><div class="menu-item">Roles</div></a>
+            <a href="/personaGrupos/listar"><div class="menu-item">Persona Grupos</div></a>
 
             
             @if(Auth::check())

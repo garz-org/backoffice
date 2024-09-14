@@ -7,6 +7,7 @@ use App\Http\Controllers\UpvoteController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\GrupoController;
 use App\Http\Controllers\RolController;
+use App\Http\Controllers\PersonaGrupoController;
 use App\Http\Middleware\Autenticacion;
 use Illuminate\Support\Facades\Auth;
 
@@ -93,6 +94,21 @@ Route::middleware(Autenticacion::class)->group(function () {
         Route::post('/modificar', [RolController::class, 'modificar']);
 
         Route::get('/eliminar/{id}', [RolController::class, 'eliminar']);
+    });
+
+    Route::prefix('personaGrupos')->group(function () {
+        Route::get("/listar", [PersonaGrupoController::class, 'listar']);
+
+        Route::get('/insertar', function () {
+            return view('personaGrupos.insertar');
+        });
+
+        Route::post('/insertar', [PersonaGrupoController::class, 'insertar']);
+
+        Route::get('/modificar/{persona_id}/{grupo_id}', [PersonaGrupoController::class, 'mostrarFormularioDeEdicion']);
+        Route::post('/modificar', [PersonaGrupoController::class, 'modificar']);
+
+        Route::get('/eliminar/{persona_id}/{grupo_id}', [PersonaGrupoController::class, 'eliminar']);
     });
 });
 
