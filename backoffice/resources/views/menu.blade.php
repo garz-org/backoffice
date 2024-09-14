@@ -17,6 +17,7 @@
             <a href="/comentarios/listar"><div class="menu-item">Comentarios</div></a>
             <a href="/upvotes/listar"><div class="menu-item">Upvotes</div></a>
             <a href="/grupos/listar"><div class="menu-item">Grupos</div></a>
+            <a href="/roles/listar"><div class="menu-item">Roles</div></a>
         </div>
         <div class="content-container">
             @yield('content')
