@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title')</title>
     <link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}" >
-    </head>
+</head>
 
 <body>
     <div class="main-container">
@@ -18,6 +18,14 @@
             <a href="/upvotes/listar"><div class="menu-item">Upvotes</div></a>
             <a href="/grupos/listar"><div class="menu-item">Grupos</div></a>
             <a href="/roles/listar"><div class="menu-item">Roles</div></a>
+
+            
+            @if(Auth::check())
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="menu-item" type="submit">Logout</button>
+            </form>            
+            @endif
         </div>
         <div class="content-container">
             @yield('content')
