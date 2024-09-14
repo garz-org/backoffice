@@ -10,14 +10,13 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Editar posts</h1>
+    <h1>Editar persona grupos</h1>
 
-    <form action="/upvotes/modificar" method="post">
+    <form action="/personaGrupos/modificar" method="post">
         @csrf
-        <input type="hidden" name="id" value={{ $upvote -> id }}>
-        <input type="text" name="upvote" value={{ $upvote -> upvote }}>
-        <input type="text" name="post_id" value={{ $upvote -> post_id }}>
-        <input type="text" name="usuario_id" value={{ $upvote -> usuario_id }}>
+        <input type="text" name="persona_id" value={{ $personaGrupo -> persona_id }}>
+        <input type="text" name="grupo_id" value={{ $personaGrupo -> grupo_id }}>
+        <input type="text" name="rol_id" value={{ $personaGrupo -> rol_id }}>
         
         <input type="submit" value="Modificar">
     </form>

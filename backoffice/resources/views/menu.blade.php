@@ -6,16 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title')</title>
     <link rel="stylesheet" type="text/css" href="{{ asset('css/style.css') }}" >
-    </head>
+</head>
 
 <body>
     <div class="main-container">
         <div class="admin-panel">
             <h1>PinEat</h1>
             <h1>BackOffice</h1>
-            <div class="menu-item"><a href="/posts/listar">Posts</a></div>
-            <div class="menu-item"><a href="/comentarios/listar">Comentarios</a></div>
-            <div class="menu-item"><a href="/upvotes/listar">Upvotes</a></div>
+            <a href="/posts/listar"><div class="menu-item">Posts</div></a>
+            <a href="/comentarios/listar"><div class="menu-item">Comentarios</div></a>
+            <a href="/upvotes/listar"><div class="menu-item">Upvotes</div></a>
+            <a href="/grupos/listar"><div class="menu-item">Grupos</div></a>
+            <a href="/roles/listar"><div class="menu-item">Roles</div></a>
+            <a href="/personaGrupos/listar"><div class="menu-item">Persona Grupos</div></a>
+
+            
+            @if(Auth::check())
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="menu-item" type="submit">Logout</button>
+            </form>            
+            @endif
         </div>
         <div class="content-container">
             @yield('content')
