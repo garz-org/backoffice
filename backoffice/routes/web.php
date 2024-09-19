@@ -1,9 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PostController;
+use App\Http\Controllers\PublicacionController;
 use App\Http\Controllers\ComentarioController;
-use App\Http\Controllers\UpvoteController;
+use App\Http\Controllers\InteractuaController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\GrupoController;
 use App\Http\Controllers\RolController;
@@ -22,19 +22,19 @@ Route::middleware(Autenticacion::class)->group(function () {
         return redirect('/login');
     })->name('logout');
 
-    Route::prefix('posts')->group(function () {
-        Route::get("/listar", [PostController::class, 'listar']);
+    Route::prefix('publicaciones')->group(function () {
+        Route::get("/listar", [PublicacionController::class, 'listar']);
 
         Route::get('/insertar', function () {
-            return view('posts.insertar');
+            return view('publicaciones.insertar');
         });
 
-        Route::post('/insertar', [PostController::class, 'insertar']);
+        Route::post('/insertar', [PublicacionController::class, 'insertar']);
 
-        Route::get('/modificar/{id}', [PostController::class, 'mostrarFormularioDeEdicion']);
-        Route::post('/modificar', [PostController::class, 'modificar']);
+        Route::get('/modificar/{id}', [PublicacionController::class, 'mostrarFormularioDeEdicion']);
+        Route::post('/modificar', [PublicacionController::class, 'modificar']);
 
-        Route::get('/eliminar/{id}', [PostController::class, 'eliminar']);
+        Route::get('/eliminar/{id}', [PublicacionController::class, 'eliminar']);
     });
 
     Route::prefix('comentarios')->group(function () {
@@ -52,19 +52,19 @@ Route::middleware(Autenticacion::class)->group(function () {
         Route::get('/eliminar/{id}', [ComentarioController::class, 'eliminar']);
     });
 
-    Route::prefix('upvotes')->group(function () {
-        Route::get("/listar", [UpvoteController::class, 'listar']);
+    Route::prefix('interacciones')->group(function () {
+        Route::get("/listar", [InteractuaController::class, 'listar']);
 
         Route::get('/insertar', function () {
-            return view('upvotes.insertar');
+            return view('interacciones.insertar');
         });
 
-        Route::post('/insertar', [UpvoteController::class, 'insertar']);
+        Route::post('/insertar', [InteractuaController::class, 'insertar']);
 
-        Route::get('/modificar/{id}', [UpvoteController::class, 'mostrarFormularioDeEdicion']);
-        Route::post('/modificar', [UpvoteController::class, 'modificar']);
+        Route::get('/modificar/{id}', [InteractuaController::class, 'mostrarFormularioDeEdicion']);
+        Route::post('/modificar', [InteractuaController::class, 'modificar']);
 
-        Route::get('/eliminar/{id}', [UpvoteController::class, 'eliminar']);
+        Route::get('/eliminar/{id}', [InteractuaController::class, 'eliminar']);
     });
 
     Route::prefix('grupos')->group(function () {

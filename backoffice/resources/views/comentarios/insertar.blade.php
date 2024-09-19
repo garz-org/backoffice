@@ -14,9 +14,10 @@
 
     <form action="/comentarios/insertar" method="post">
         @csrf
+        <input type="text" name="publicacion_id" placeholder="Publicacion_id">
+        <input type="text" name="persona_id" placeholder="Persona_Id">
         <input type="text" name="contenido" placeholder="Contenido">
-        <input type="text" name="post_id" placeholder="Post_Id">
-        <input type="text" name="usuario_id" placeholder="Usuario_Id">
+        <input type="text" name="comentario_id" placeholder="Comentario_id">
 
         <input type="submit" value="Insertar">
     </form>

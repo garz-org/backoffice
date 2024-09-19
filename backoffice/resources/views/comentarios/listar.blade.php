@@ -23,9 +23,12 @@
     <thead>
         <tr>
             <th>ID</th>
+            <th>ID de Publicacion</th>
+            <th>ID de Persona</th>
             <th>Contenido</th>
-            <th>ID de Post</th>
-            <th>ID de Usuario</th>
+            <th>ID de Comentario</th>
+            <th>Creación</th>
+            <th>Actualización</th>
             <th>Acciones</th>
         </tr>
     </thead>
@@ -33,9 +36,12 @@
     @foreach($comentarios as $c)
         <tr>
             <td>{{ $c -> id }}</td>
+            <td>{{ $c -> publicacion_id }}</td>
+            <td>{{ $c -> persona_id }}</td>
             <td>{{ $c -> contenido }}</td>
-            <td>{{ $c -> post_id }}</td>
-            <td>{{ $c -> usuario_id }}</td>
+            <td>{{ $c -> comentario_id }}</td>
+            <td>{{ $c -> created_at }}</td>
+            <td>{{ $c -> updated_at }}</td>
             <td>
                 <a href="/comentarios/modificar/{{ $c -> id}}">⚙️</a> <a href="/comentarios/eliminar/{{ $c -> id}}">🗑️</a><br>
             </td>
