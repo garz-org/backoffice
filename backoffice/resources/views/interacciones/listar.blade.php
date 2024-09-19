@@ -11,33 +11,36 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Posts</h1>
+    <h1>Interacciones</h1>
 
     @if(Session::Has('mensaje'))
         <h2 style="color: orange">{{ Session::Get('mensaje') }}</h2>
     @endif
 
-    <a href="/posts/insertar">Agregar</a><br><br>
+    <a href="/interacciones/insertar">Agregar</a><br><br>
 
     <table>
     <thead>
         <tr>
-            <th>ID</th>
-            <th>Contenido</th>
-            <th>Publico</th>
-            <th>ID de Usuario</th>
+            <th>ID de la Publicación</th>
+            <th>ID de la Persona</th>
+            <th>Like</th>
+            <th>Creación</th>
+            <th>Actualización</th>
             <th>Acciones</th>
         </tr>
     </thead>
     <tbody>
-    @foreach($posts as $p)
+    @foreach($interactuan as $i)
         <tr>
-            <td>{{ $p -> id }}</td>
-            <td>{{ $p -> contenido }}</td>
-            <td>{{ $p -> publico }}</td>
-            <td>{{ $p -> usuario_id }}</td>
+            <td>{{ $i -> publicacion_id }}</td>
+            <td>{{ $i -> persona_id }}</td>
+            <td>{{ $i -> like }}</td>
+            <td>{{ $i -> created_at }}</td>
+            <td>{{ $i -> updated_at }}</td>
             <td>
-                <a href="/posts/modificar/{{ $p -> id}}">⚙️</a> <a href="/posts/eliminar/{{ $p -> id}}">🗑️</a><br>
+                <a href="/interacciones/modificar/{{ $i -> id }}">⚙️</a> 
+                <a href="/interacciones/eliminar/{{ $i -> id }}">🗑️</a><br>
             </td>
         </tr>
     @endforeach

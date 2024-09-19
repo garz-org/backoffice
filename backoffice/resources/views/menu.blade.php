@@ -13,9 +13,9 @@
         <div class="admin-panel">
             <h1>PinEat</h1>
             <h1>BackOffice</h1>
-            <a href="/posts/listar"><div class="menu-item">Posts</div></a>
+            <a href="/publicaciones/listar"><div class="menu-item">Publicaciones</div></a>
             <a href="/comentarios/listar"><div class="menu-item">Comentarios</div></a>
-            <a href="/upvotes/listar"><div class="menu-item">Upvotes</div></a>
+            <a href="/interacciones/listar"><div class="menu-item">Interacciones</div></a>
             <a href="/grupos/listar"><div class="menu-item">Grupos</div></a>
             <a href="/roles/listar"><div class="menu-item">Roles</div></a>
             <a href="/personaGrupos/listar"><div class="menu-item">Persona Grupos</div></a>

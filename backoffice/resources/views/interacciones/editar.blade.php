@@ -10,14 +10,13 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Editar posts</h1>
+    <h1>Editar interacción</h1>
 
-    <form action="/posts/modificar" method="post">
+    <form action="/interacciones/modificar" method="post">
         @csrf
-        <input type="hidden" name="id" value={{ $post -> id }}>
-        <input type="text" name="contenido" value={{ $post -> contenido }}>
-        <input type="text" name="publico" value={{ $post -> publico }}>
-        <input type="text" name="usuario_id" value={{ $post -> usuario_id }}>
+        <input type="text" name="persona_id" value={{ $personaGrupo -> persona_id }}>
+        <input type="text" name="publicacion_id" value={{ $personaGrupo -> publicacion_id }}>
+        <input type="text" name="like" value={{ $personaGrupo -> like }}>
         
         <input type="submit" value="Modificar">
     </form>
