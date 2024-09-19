@@ -19,6 +19,7 @@
             <a href="/grupos/listar"><div class="menu-item">Grupos</div></a>
             <a href="/roles/listar"><div class="menu-item">Roles</div></a>
             <a href="/personaGrupos/listar"><div class="menu-item">Persona Grupos</div></a>
+            <a href="/personas/listar"><div class="menu-item">Personas</div></a>
 
             
             @if(Auth::check())
