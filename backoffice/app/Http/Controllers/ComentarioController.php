@@ -15,9 +15,10 @@ class ComentarioController extends Controller
 
     public function insertar(Request $request){
         $comentario = new Comentario();
+        $comentario -> publicacion_id = $request -> post("publicacion_id");
+        $comentario -> persona_id = $request -> post("persona_id");
         $comentario -> contenido = $request -> post("contenido");
-        $comentario -> post_id = $request -> post("post_id");
-        $comentario -> usuario_id = $request -> post("usuario_id");
+        $comentario -> comentario_id = $request -> post("comentario_id");
 
         $comentario -> save();
         return redirect("comentarios/listar")->with("mensaje","Comentario insertado correctamente");
@@ -36,9 +37,10 @@ class ComentarioController extends Controller
 
     public function modificar(Request $request){
         $comentario = Comentario::findOrFail($request -> post("id"));
+        $comentario -> publicacion_id = $request -> post("publicacion_id");
+        $comentario -> persona_id = $request -> post("persona_id");
         $comentario -> contenido = $request -> post("contenido");
-        $comentario -> post_id = $request -> post("post_id");
-        $comentario -> usuario_id = $request -> post("usuario_id");
+        $comentario -> comentario_id = $request -> post("comentario_id");
 
         $comentario -> save();
         return redirect("comentarios/listar")->with("mensaje","Comentario modificado correctamente"); 

@@ -10,13 +10,13 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Insertar Post</h1>
+    <h1>Insertar Interacción</h1>
 
-    <form action="/upvotes/insertar" method="post">
+    <form action="/interacciones/insertar" method="post">
         @csrf
-        <input type="text" name="upvote" placeholder="Upvote">
-        <input type="text" name="post_id" placeholder="Post_Id">
-        <input type="text" name="usuario_id" placeholder="Usuario_Id">
+        <input type="text" name="publicacion_id" placeholder="publicacion_id">
+        <input type="text" name="persona_id" placeholder="persona_id">
+        <input type="text" name="like" placeholder="like">
 
         <input type="submit" value="Insertar">
     </form>

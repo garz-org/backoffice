@@ -5,23 +5,24 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Post extends Model
+class Publicacion extends Model
 {
     use HasFactory;
 
-    protected $table ='posts';
+    protected $table ='publicaciones';
 
     protected $fillable = [
+        'persona_id',
         'contenido',
-        'publico',
-        'usuario_id'
+        'tipo',
+        'url'
     ];
 
     public function comentarios(){
         return $this -> hasMany(Comentario::class);
     }
 
-    public function upvotes(){
-        return $this -> hasMany(Upvote::class);
+    public function interactuan(){
+        return $this -> hasMany(Interactua::class);
     }
 }
