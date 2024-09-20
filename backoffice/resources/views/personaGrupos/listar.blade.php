@@ -22,6 +22,7 @@
     <table>
     <thead>
         <tr>
+            <th>id</th>
             <th>persona_id</th>
             <th>grupo_id</th>
             <th>rol_id</th>
@@ -33,14 +34,15 @@
     <tbody>
         @foreach($personaGrupos as $pg)
         <tr>
+            <td>{{ $pg->id }}</td>
             <td>{{ $pg->persona_id }}</td>
             <td>{{ $pg->grupo_id }}</td>
             <td>{{ $pg->rol_id }}</td>
             <td>{{ $pg->created_at }}</td>
             <td>{{ $pg->updated_at }}</td>
             <td>
-                <a href="/personaGrupos/modificar/{{ $pg->persona_id }}/{{ $pg->grupo_id }}">⚙️</a>
-                <a href="/personaGrupos/eliminar/{{ $pg->persona_id }}/{{ $pg->grupo_id }}">🗑️</a><br>
+                <a href="/personaGrupos/modificar/{{ $pg->id }}">⚙️</a>
+                <a href="/personaGrupos/eliminar/{{ $pg->id }}">🗑️</a><br>
             </td>
         </tr>
     @endforeach    
