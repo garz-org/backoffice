@@ -10,7 +10,7 @@ class UserController extends Controller
     public function Login(Request $request){
         $credenciales = $request->only('email', 'password');
         if(Auth::attempt($credenciales))
-            return redirect("/posts/listar");
+            return redirect("/publicaciones/listar");
         else
             return redirect("/login")->with("loginInvalido",true);
     }

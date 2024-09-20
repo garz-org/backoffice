@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PersonaGrupo;
 use Illuminate\Http\Request;
+use Exception;
 
 class PersonaGrupoController extends Controller
 {
@@ -15,12 +16,16 @@ class PersonaGrupoController extends Controller
 
     public function insertar(Request $request)
     {
-        $personaGrupo = new PersonaGrupo();
-        $personaGrupo->persona_id = $request->post("persona_id");
-        $personaGrupo->grupo_id = $request->post("grupo_id");
-        $personaGrupo->rol_id = $request->post("rol_id");
+        try {
+            $personaGrupo = new PersonaGrupo();
+            $personaGrupo->persona_id = $request->post("persona_id");
+            $personaGrupo->grupo_id = $request->post("grupo_id");
+            $personaGrupo->rol_id = $request->post("rol_id");
 
-        $personaGrupo->save();
+            $personaGrupo->save();
+        } catch (Exception $e) {
+            return redirect("personaGrupos/listar")->with("mensaje", $e->getMessage());
+        }
         return redirect("personaGrupos/listar")->with("mensaje", "PersonaGrupo insertado correctamente");
     }
 
@@ -42,13 +47,17 @@ class PersonaGrupoController extends Controller
 
     public function modificar(Request $request)
     {
-        $personaGrupo = PersonaGrupo::findOrFail($request->post("id"));
+        try {
+            $personaGrupo = PersonaGrupo::findOrFail($request->post("id"));
 
-        $personaGrupo -> persona_id = $request -> post("persona_id");
-        $personaGrupo -> grupo_id = $request -> post("grupo_id");
-        $personaGrupo -> rol_id = $request -> post("rol_id");
+            $personaGrupo->persona_id = $request->post("persona_id");
+            $personaGrupo->grupo_id = $request->post("grupo_id");
+            $personaGrupo->rol_id = $request->post("rol_id");
 
-        $personaGrupo->save();
+            $personaGrupo->save();
+        } catch (Exception $e) {
+            return redirect("personaGrupos/listar")->with("mensaje", $e->getMessage());
+        }
         return redirect("personaGrupos/listar")->with("mensaje", "personaGrupo modificado correctamente");
     }
 
