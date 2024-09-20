@@ -15,9 +15,9 @@ class InteractuaController extends Controller
 
     public function insertar(Request $request){
         $interactua = new Interactua();
-        $interactua -> interactua = $request -> post("interactua");
         $interactua -> persona_id = $request -> post("persona_id");
         $interactua -> publicacion_id = $request -> post("publicacion_id");
+        $interactua -> like = $request -> post("like");
 
         $interactua -> save();
         return redirect("interacciones/listar")->with("mensaje","Interacción insertada correctamente");
@@ -36,9 +36,9 @@ class InteractuaController extends Controller
 
     public function modificar(Request $request){
         $interactua = interactua::findOrFail($request -> post("id"));
-        $interactua -> interactua = $request -> post("interactua");
         $interactua -> persona_id = $request -> post("persona_id");
         $interactua -> publicacion_id = $request -> post("publicacion_id");
+        $interactua -> like = $request -> post("like");
 
         $interactua -> save();
         return redirect("interacciones/listar")->with("mensaje","Interacción modificada correctamente"); 

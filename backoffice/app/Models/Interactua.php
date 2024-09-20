@@ -17,7 +17,7 @@ class Interactua extends Model
         'like'
     ];
 
-    public function post(){
+    public function publicacion(){
         return $this -> belongsTo(Publicacion::class);
     }
 }

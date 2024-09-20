@@ -14,9 +14,9 @@
 
     <form action="/interacciones/modificar" method="post">
         @csrf
-        <input type="text" name="persona_id" value={{ $personaGrupo -> persona_id }}>
-        <input type="text" name="publicacion_id" value={{ $personaGrupo -> publicacion_id }}>
-        <input type="text" name="like" value={{ $personaGrupo -> like }}>
+        <input type="text" name="persona_id" value={{ $interactua -> persona_id }}>
+        <input type="text" name="publicacion_id" value={{ $interactua -> publicacion_id }}>
+        <input type="text" name="like" value={{ $interactua -> like }}>
         
         <input type="submit" value="Modificar">
     </form>
