@@ -106,10 +106,10 @@ Route::middleware(Autenticacion::class)->group(function () {
 
         Route::post('/insertar', [PersonaGrupoController::class, 'insertar']);
 
-        Route::get('/modificar/{persona_id}/{grupo_id}', [PersonaGrupoController::class, 'mostrarFormularioDeEdicion']);
+        Route::get('/modificar/{id}', [PersonaGrupoController::class, 'mostrarFormularioDeEdicion']);
         Route::post('/modificar', [PersonaGrupoController::class, 'modificar']);
 
-        Route::get('/eliminar/{persona_id}/{grupo_id}', [PersonaGrupoController::class, 'eliminar']);
+        Route::get('/eliminar/{id}', [PersonaGrupoController::class, 'eliminar']);
     });
 
     Route::prefix('personas')->group(function () {

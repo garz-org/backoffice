@@ -22,6 +22,7 @@
     <table>
     <thead>
         <tr>
+            <th>ID</th>
             <th>ID de la Publicación</th>
             <th>ID de la Persona</th>
             <th>Like</th>
@@ -33,6 +34,7 @@
     <tbody>
     @foreach($interactuan as $i)
         <tr>
+            <td>{{ $i -> id }}</td>
             <td>{{ $i -> publicacion_id }}</td>
             <td>{{ $i -> persona_id }}</td>
             <td>{{ $i -> like }}</td>
