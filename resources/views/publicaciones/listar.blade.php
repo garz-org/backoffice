@@ -49,7 +49,9 @@
             <td>{{ $p -> updated_at }}</td>
 
             <td>
-                <a href="/publicaciones/modificar/{{ $p -> id}}" title="Editar">⚙️</a> <a href="/publicaciones/eliminar/{{ $p -> id}}" title="Eliminar">🗑️</a><br>
+                <a href="/publicaciones/modificar/{{ $p -> id}}" title="Editar">⚙️</a> 
+                <a href="/publicaciones/eliminar/{{ $p -> id}}" title="Eliminar">🗑️</a>
+                <br>
             </td>
         </tr>
     @endforeach

@@ -11,14 +11,18 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Interacciones</h1>
+    <span>Interacciones</span>
 
     @if(Session::Has('mensaje'))
         <h2 style="color: orange">{{ Session::Get('mensaje') }}</h2>
     @endif
 
-    <a href="/interacciones/insertar">Agregar</a><br><br>
-
+    <br>
+    <br>
+        <a href="/interacciones/insertar">
+            <button>Agregar interacción</button>
+        </a>
+    <br>
     <table>
     <thead>
         <tr>
@@ -41,8 +45,9 @@
             <td>{{ $i -> created_at }}</td>
             <td>{{ $i -> updated_at }}</td>
             <td>
-                <a href="/interacciones/modificar/{{ $i -> id }}">⚙️</a> 
-                <a href="/interacciones/eliminar/{{ $i -> id }}">🗑️</a><br>
+                <a href="/interacciones/modificar/{{ $i -> id }}" title="Editar">⚙️</a> 
+                <a href="/interacciones/eliminar/{{ $i -> id }}" title="Eliminar">🗑️</a>
+                <br>
             </td>
         </tr>
     @endforeach

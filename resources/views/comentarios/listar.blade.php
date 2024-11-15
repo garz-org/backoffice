@@ -50,7 +50,9 @@
             <td>{{ $c -> created_at }}</td>
             <td>{{ $c -> updated_at }}</td>
             <td>
-                <a href="/comentarios/modificar/{{ $c -> id}}">⚙️</a> <a href="/comentarios/eliminar/{{ $c -> id}}">🗑️</a><br>
+                <a href="/comentarios/modificar/{{ $c -> id}}" title="Editar">⚙️</a> 
+                <a href="/comentarios/eliminar/{{ $c -> id}}" title="Eliminar">🗑️</a>
+                <br>
             </td>
         </tr>
     @endforeach
