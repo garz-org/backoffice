@@ -1,6 +1,6 @@
 @include("estructura.header")
 <head>
-    <link rel="stylesheet" type="text/css" href="{{ asset('css/styleLogin.css') }}" >
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/login.css') }}" >
 </head>
 
 <div class="login-container">

@@ -10,7 +10,7 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Insertar Publicacion</h1>
+    <span>Insertar Publicacion</span>
 
     <form action="/publicaciones/insertar" method="publicacion">
         @csrf

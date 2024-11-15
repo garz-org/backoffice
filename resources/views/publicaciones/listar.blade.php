@@ -7,28 +7,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" type="text/css" href=""{{ asset('css/style.css')}}>
+    <link rel="stylesheet" type="text/css" href=""{{ asset('css/menu.css')}}>
     <title>Document</title>
 </head>
 <body>
-    <h1>publicaciones</h1>
+    <span>Publicaciones</span>
 
     @if(Session::Has('mensaje'))
         <h2 style="color: orange">{{ Session::Get('mensaje') }}</h2>
     @endif
 
-    <a href="/publicaciones/insertar">Agregar</a><br><br>
+    <br>
+    <br>
+    <a href="/publicaciones/insertar">
+        <button>Agregar publicacion</button>
+    </a>
+    <br>
 
     <table>
     <thead>
         <tr>
             <th>ID</th>
-            <th>persona_id</th>
+            <th>ID de persona</th>
             <th>Contenido</th>
             <th>Tipo</th>
-            <th>url</th>
-            <th>Creación</th>
-            <th>Actualización</th>
+            <th>URL</th>
+            <th>Fecha de creación</th>
+            <th>Fecha de actualización</th>
             <th>Acciones</th>
         </tr>
     </thead>
@@ -44,7 +49,7 @@
             <td>{{ $p -> updated_at }}</td>
 
             <td>
-                <a href="/publicaciones/modificar/{{ $p -> id}}">⚙️</a> <a href="/publicaciones/eliminar/{{ $p -> id}}">🗑️</a><br>
+                <a href="/publicaciones/modificar/{{ $p -> id}}" title="Editar">⚙️</a> <a href="/publicaciones/eliminar/{{ $p -> id}}" title="Eliminar">🗑️</a><br>
             </td>
         </tr>
     @endforeach
