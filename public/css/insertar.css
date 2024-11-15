@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --flame: #CF6839;
+    --zomp: #539987;
+    --charcoal: #373F51;
+    --black-olive: #423E37;
+    --warm-white: #F3EEEE;
+    --hover-warm-white: #dfdede;
+}
+
+.input-form {
+    margin: .9em;
+    background-color: var(--warm-white);
+    padding: 2em;
+    box-shadow: 0 2px 4px var(--black-olive);
+    border-radius: 8px;
+}
+
+.input-form label {
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.5em;
+    display: block;
+    font-size: 1em;
+}
+
+.input-form input,
+.input-form textarea {
+    width: 100%;
+    padding: 0.8em;
+    font-family: inherit;
+    margin-bottom: 1.5em;
+    border: 2px solid var(--hover-warm-white);
+    border-radius: 5px;
+    background-color: var(--warm-white);
+    color: var(--black-olive);
+    font-size: 1em;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+}
+
+.input-form input:focus,
+.input-form textarea:focus {
+    border-color: var(--flame);
+    outline: none;
+}
+
+.input-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.input-form input[type="submit"] {
+    background-color: var(--flame);
+    color: var(--warm-white);
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    padding: 0.8em;
+    border-radius: 5px;
+    transition: opacity 0.3s ease;
+    font-size: 1.1em;
+}
+
+.input-form input[type="submit"]:hover {
+    opacity: .9;
+}

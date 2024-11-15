@@ -30,6 +30,7 @@ button {
     color: var(--warm-white);
     font-family: 'Poppins', sans-serif;
     cursor: pointer;
+    transition: opacity 0.3s ease;
 }
 
 span{
