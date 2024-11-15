@@ -8,10 +8,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/insertar.css') }}" >
-    <title>Document</title>
+    <title>Insertar comentario</title>
 </head>
 <body>
-    <h1>Insertar Comentario</h1>
+    <span>Insertar Comentario</span>
 
     <form action="/comentarios/insertar" method="post" class="input-form">
         @csrf
