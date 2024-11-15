@@ -7,16 +7,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Insertar interaccioón</title>
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/insertar.css') }}">
+    <title>Insertar interaccion</title>
 </head>
 <body>
-    <h1>Insertar Interacción</h1>
+    <span>Insertar Interacción</span>
 
-    <form action="/interacciones/insertar" method="post">
+    <form class="input-form" action="/interacciones/insertar" method="post" >
         @csrf
-        <input type="text" name="publicacion_id" placeholder="publicacion_id">
-        <input type="text" name="persona_id" placeholder="persona_id">
-        <input type="text" name="like" placeholder="like">
+        <label for="publicacion_id"> ID de publicación</label>
+        <input type="text" name="publicacion_id">
+        
+        <label for="persona_id">ID de persona</label>
+        <input type="text" name="persona_id">
+
+        <label for="like">Like</label>
+        <input type="text" name="like">
 
         <input type="submit" value="Insertar">
     </form>
