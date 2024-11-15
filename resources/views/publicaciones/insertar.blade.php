@@ -17,16 +17,16 @@
         @csrf
 
         <label for="persona_id">Persona ID</label>
-        <input type="text" id="persona_id" name="persona_id" placeholder="Ingrese persona_id" required>
+        <input type="text" id="persona_id" name="persona_id">
 
         <label for="contenido">Contenido</label>
-        <textarea id="contenido" name="contenido" placeholder="Escriba el contenido" rows="3" cols="20" required></textarea>
+        <textarea id="contenido" name="contenido" rows="3" cols="20"></textarea>
 
         <label for="tipo">Tipo</label>
-        <input type="text" id="tipo" name="tipo" placeholder="Ingrese tipo" required>
+        <input type="text" id="tipo" name="tipo">
 
         <label for="url">URL</label>
-        <input type="text" id="url" name="url" placeholder="Ingrese URL" required>
+        <input type="text" id="url" name="url">
 
         <input type="submit" value="Insertar">
     </form>
