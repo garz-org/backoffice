@@ -11,12 +11,17 @@
     <title>Editar interacción</title>
 </head>
 <body>
-    <h1>Editar interacción</h1>
+    <span>Editar interacción</span>
 
-    <form action="/interacciones/modificar" method="post">
+    <form class="input-form" action="/interacciones/modificar" method="post">
         @csrf
+        <label for="persona_id">ID de persona</label>
         <input type="text" name="persona_id" value={{ $interactua -> persona_id }}>
+
+        <label for="publicacion_id">ID de publicación</label>
         <input type="text" name="publicacion_id" value={{ $interactua -> publicacion_id }}>
+        
+        <label for="like">Like</label>
         <input type="text" name="like" value={{ $interactua -> like }}>
         
         <input type="submit" value="Modificar">
