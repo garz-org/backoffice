@@ -22,7 +22,7 @@
 
     <a href="/roles/insertar">
         <button>
-            Agregar
+            Agregar rol
         </button>
     </a>
     <br>
