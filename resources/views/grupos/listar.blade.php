@@ -7,17 +7,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" type="text/css" href=""{{ asset('css/style.css')}}>
+    <link rel="stylesheet" type="text/css" href=""{{ asset('css/menu.css')}}>
     <title>Listar grupos</title>
 </head>
 <body>
-    <h1>Grupos</h1>
+    <span>Grupos</span>
 
     @if(Session::Has('mensaje'))
         <h2 style="color: orange">{{ Session::Get('mensaje') }}</h2>
     @endif
-
-    <a href="/grupos/insertar">Agregar</a><br><br>
+<br>
+<br>
+        <a href="/grupos/insertar">
+            <button>
+                Agregar grupo
+            </button>
+        </a>
+        <br>
 
     <table>
     <thead>
@@ -41,8 +47,8 @@
             <td>{{ $g -> created_at }}</td>
             <td>{{ $g -> updated_at }}</td>
             <td>
-                <a href="/grupos/modificar/{{ $g -> id }}">⚙️</a> 
-                <a href="/grupos/eliminar/{{ $g -> id }}">🗑️</a><br>
+                <a href="/grupos/modificar/{{ $g -> id }}" title="Editar">⚙️</a> 
+                <a href="/grupos/eliminar/{{ $g -> id }}" title="Eliminar">🗑️</a><br>
             </td>
         </tr>
     @endforeach
