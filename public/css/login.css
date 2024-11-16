@@ -1,8 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
+:root {
+    --flame: #cf6839;
+    --zomp: #539987;
+    --charcoal: #373F51;
+    --black-olive: #423E37;
+    --warm-white: #F3EEEE;
+    --hover-warm-white: #dfdede;
+}
+
 body {
     font-family: "Poppins", sans-serif;
-    background-color: #f3f3f3;
+    background-color: var(--warm-white);
     margin: 0;
     padding: 0;
     display: flex;
@@ -11,10 +20,14 @@ body {
     height: 100vh;
 }
 
+button{
+    font-family: "Poppins",serif;
+}
+
 .login-container {
     background-color: #ffffff;
     border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px rgba(207, 104, 57, 0.479);
     padding: 20px;
     width: 320px;
     text-align: center;
@@ -38,6 +51,8 @@ h2 {
 
 input[type="text"],
 input[type="password"] {
+    margin: .5em;
+    font-family: "Poppins",serif;
     width: 100%;
     padding: 10px;
     border: 1px solid #ddd;
