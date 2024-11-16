@@ -11,13 +11,20 @@
     <title>Editar grupo</title>
 </head>
 <body>
-    <h1>Editar grupo</h1>
+    <span>Editar grupo</span>
 
-    <form action="/grupos/modificar" method="post">
+    <br><br>
+    <form class="input-form" action="/grupos/modificar" method="post">
         @csrf
         <input type="hidden" name="id" value={{ $grupo -> id }}>
+
+        <label for="nombre">Nombre</label>
         <textarea name="nombre" placeholder="Nombre" rows="1" cols="15">{{ $grupo->nombre }}</textarea>
+        
+        <label for="biografia">Biografía</label>
         <textarea name="biografia" rows="5" cols="30">{{ $grupo->biografia }}</textarea>
+        
+        <label for="foto">Foto</label>
         <input type="file" name="foto" value={{ $grupo -> foto }}>
         
         <input type="submit" value="Modificar">
