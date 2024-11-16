@@ -12,16 +12,26 @@
     <title>Editar persona</title>
 </head>
 <body>
-    <h1>Editar Persona</h1>
-
-    <form action="/personas/modificar" method="post">
+    <span>Editar Persona</span>
+<br><br>
+    <form class="input-form" action="/personas/modificar" method="post">
         @csrf
         <input type="hidden" name="id" value={{ $persona -> id }}>
         <input type="hidden" name="user_id" value={{ $persona -> user_id }}>
-        <textarea name="nombre" placeholder="Nombre" rows="1" cols="15">{{ $persona->nombre }}</textarea>
-        <textarea name="apellido" placeholder="Apellido" rows="1" cols="15">{{ $persona->apellido }}</textarea>
+
+        <label for="nombre">Nombre</label>
+        <textarea name="nombre" rows="1" cols="15">{{ $persona->nombre }}</textarea>
+
+        <label for="apellido">Apellido</label>
+        <textarea name="apellido" rows="1" cols="15">{{ $persona->apellido }}</textarea>
+        
+        <label for="biografia">Biografía</label>
         <textarea name="biografia" rows="5" cols="30">{{ $persona->biografia }}</textarea>
+        
+        <label for="foto">Foto</label>
         <input type="file" name="foto" value={{ $persona -> foto }}>
+        
+        <label for="publico">Público</label>
         <input type="text" name="publico" value={{ $persona -> publico }}>
         
         <input type="submit" value="Modificar">

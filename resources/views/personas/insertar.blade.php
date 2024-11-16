@@ -11,16 +11,27 @@
     <title>Insertar persona</title>
 </head>
 <body>
-    <h1>Insertar Persona</h1>
+    <span>Insertar Persona</span>
 
-    <form action="/personas/insertar" method="post">
+    <form class="input-form" action="/personas/insertar" method="post">
         @csrf
-        <input type="text" name="user_id" placeholder="user_id">
-        <input type="text" name="nombre" placeholder="Nombre">
-        <input type="text" name="apellido" placeholder="apellido">
-        <input type="text" name="biografia" placeholder="biografia">
-        <input type="file" name="foto" placeholder="foto">
-        <input type="text" name="publico" placeholder="publico">
+        <label for="user_id">ID de usuario</label>
+        <input type="text" name="user_id">
+
+        <label for="nombre">Nombre</label>
+        <input type="text" name="nombre">
+        
+        <label for="apellido">Apellido</label>
+        <input type="text" name="apellido">
+
+        <label for="biografia">Biografía</label>
+        <input type="text" name="biografia">
+        
+        <label for="foto">Foto</label>
+        <input type="file" name="foto">
+        
+        <label for="publico">Público</label>
+        <input type="text" name="publico">
 
         <input type="submit" value="Insertar">
     </form>
