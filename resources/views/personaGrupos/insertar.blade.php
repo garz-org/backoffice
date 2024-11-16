@@ -7,10 +7,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Insertar post</title>
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/forms.css') }}" >
+    <title>Document</title>
 </head>
 <body>
-    <h1>Insertar Post</h1>
+    <h1>Insertar Persona</h1>
 
     <form action="/personaGrupos/insertar" method="post">
         @csrf
